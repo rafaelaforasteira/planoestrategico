@@ -9,7 +9,7 @@ const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(l => { try { localStorage.setItem('xy27-lang', l); localStorage.setItem('xy27-snd', 'off'); } catch (e) {} }, lang);
 await p.goto('file://' + path.join(D, '..', 'index.html') + '#' + n);
 await p.waitForTimeout(wait);
-for (let i = 0; i < st; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(3200); }
+for (let i = 0; i < st; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(5500); }
 fs.mkdirSync(path.join(D, 'build'), { recursive: true });
 const out = path.join(D, 'build', `s${String(n).padStart(2, '0')}-${st}${lang === 'pt' ? '' : '-' + lang}.png`);
 await p.screenshot({ path: out }); console.log(out, 'erros:', errs.length ? errs : 'nenhum'); await b.close();

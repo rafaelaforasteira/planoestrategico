@@ -23,12 +23,14 @@
  },
  "zh": {
   "s01.kick": "巴西运营",
-  "s01.sub": "战略计划 <span class=\"amp\">·</span> 前 60 天",
-  "s01.tag": "一月与二月：从规划好的架构到落地执行。"
+  "s01.sub": "一月 <span class=\"amp\">·</span> 二月 <span class=\"amp\">·</span> 三月",
+  "s01.tag": "前 90 天：从规划好的架构到落地执行。",
+  "s01.h": "规划"
  },
  "yue": {
   "s01.kick": "巴西營運",
-  "s01.sub": "策略計劃 <span class=\"amp\">·</span> 頭 60 日",
-  "s01.tag": "一月同二月：由設計好嘅架構行到落地執行。"
+  "s01.sub": "一月 <span class=\"amp\">·</span> 二月 <span class=\"amp\">·</span> 三月",
+  "s01.tag": "頭 90 日：由設計好嘅架構行到落地執行。",
+  "s01.h": "規劃"
  }
 }

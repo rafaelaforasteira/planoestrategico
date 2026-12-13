@@ -139,7 +139,11 @@
       font-family:var(--sg);font-size:24px;font-weight:500;color:#fff;background:linear-gradient(160deg,#F9A57E,#E0683A);box-shadow:0 10px 24px rgba(224,104,58,.3);
       opacity:calc(1 - var(--k) * .12);transform:scale(.3);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
     .s02[data-stepn="4"] .f2-rk{visibility:visible;transform:none;transition:transform .7s cubic-bezier(.3,1.6,.5,1) calc(1.9s + var(--k) * .15s),visibility 0s calc(1.9s + var(--k) * .15s)}
-    .s02[data-stepn="4"] .f2-c.sel[style*="--k:0"]{border-color:#F98656;box-shadow:0 0 0 6px rgba(249,134,86,.16),0 22px 46px rgba(224,104,58,.2)}
+    /* 02.4 em verde: cards, números e posições */
+    .s02[data-stepn="4"] .f2-c.sel{border-color:rgba(34,168,98,.5);box-shadow:0 0 0 5px rgba(34,168,98,.1),0 18px 40px rgba(20,110,60,.12);background:linear-gradient(165deg,#FFFFFF 40%,#F1FBF5)}
+    .s02[data-stepn="4"] .f2-c.sel[style*="--k:0"]{border-color:#22A862;box-shadow:0 0 0 6px rgba(34,168,98,.16),0 22px 46px rgba(20,110,60,.2)}
+    .s02[data-stepn="4"] .f2-c.sel .f2-n em{color:#22A862;transition:color .6s ease calc(1.9s + var(--k) * .15s)}
+    .s02[data-stepn="4"] .f2-rk{background:linear-gradient(160deg,#5CD292,#168A4E);box-shadow:0 10px 24px rgba(20,120,60,.3)}
     /* o título troca: foco → prioridade */
     .s02 .f2-t4{opacity:0;filter:blur(8px);transition:opacity .3s ease,filter .3s ease}
     .s02 .f2-t4.shown{opacity:1;filter:none;transition:opacity .8s ease .5s,filter .8s ease .5s}

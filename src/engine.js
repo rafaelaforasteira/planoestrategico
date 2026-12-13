@@ -35,6 +35,8 @@
     });
     fresh = false;
     var prevStep = s.getAttribute('data-stepn'); s.setAttribute('data-stepn', step);
+    // data-bgs: fundo por etapa (ex.: "dark,paper" → o slide começa escuro e fica branco na etapa .1)
+    var bgs = s.getAttribute('data-bgs'); if (bgs) root.setAttribute('data-bg', bgs.split(',')[Math.min(step, bgs.split(',').length - 1)] || s.getAttribute('data-bg') || 'light');
     // contador: atual (com etapa de animação como decimal) → próximo · total
     // data-cont: o slide continua o número do anterior (ex.: 17.3, 17.4…)
     var P2 = function (n) { return (n < 10 ? '0' : '') + n; }, ns = steps(s);

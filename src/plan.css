@@ -51,3 +51,12 @@
 :root[data-bg=paper],:root[data-bg=paper] body{background:#FFFFFF}
 :root[data-bg=paper] .glass{opacity:0}
 .glass{transition:opacity 1.1s ease}
+
+/* selo, título e subtítulo no tema branco */
+.s .tg2{position:absolute;left:50%;top:70px;translate:-50% 0;padding:10px 22px;border-radius:999px;white-space:nowrap;background:rgba(249,134,86,.1);border:1px solid rgba(249,134,86,.4);
+  font-family:var(--sg);font-size:14px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#D0602F}
+.s .tt2{position:absolute;left:0;right:0;top:130px;text-align:center;font-family:var(--sg);font-weight:300;font-size:60px;letter-spacing:-.025em;color:#16130F}
+.s .tt2 em,.s .tt2 em .ch{font-style:normal;font-weight:400;color:#F98656}
+.s .sb2{position:absolute;left:300px;right:300px;top:224px;text-align:center;font-size:23px;font-weight:300;line-height:1.45;color:#6E6862}
+:root[data-lang=zh] .s .tt2,:root[data-lang=yue] .s .tt2{letter-spacing:.04em}
+:root[data-lang=zh] .s .tg2,:root[data-lang=yue] .s .tg2{letter-spacing:.16em}

@@ -1,0 +1,47 @@
+/* ================= PLANO ESTRATÉGICO · componentes compartilhados =================
+   Mesma linguagem da apresentação "Planejamento & Reestruturação":
+   selo em pílula laranja, título fino com destaque em laranja, vidro fosco e brilho radial. */
+
+/* brilho radial atrás do conteúdo */
+.s .glow{position:absolute;left:50%;top:420px;width:1800px;height:1000px;margin-left:-900px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(249,134,86,.16),rgba(249,134,86,.04) 60%,transparent);opacity:0;transition:opacity .4s}
+.s.on .glow{opacity:1;transition:opacity 1.6s ease calc(var(--enter,0s) + .2s)}
+
+/* selo, título e subtítulo */
+.s .tg{position:absolute;left:50%;top:66px;translate:-50% 0;padding:10px 22px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(165deg,rgba(249,134,86,.2),rgba(249,134,86,.05) 70%);border:1px solid rgba(249,134,86,.42);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,210,190,.18),0 30px 60px rgba(0,0,0,.3);
+  font-family:var(--sg);font-size:14px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#FFC9AE}
+.s .tt{position:absolute;left:0;right:0;top:128px;text-align:center;font-family:var(--sg);font-weight:300;font-size:58px;letter-spacing:-.02em;color:#F4F1EC}
+.s .tt em,.s .tt em .ch{font-style:normal;font-weight:400;color:#F98656}
+.s .sb{position:absolute;left:300px;right:300px;top:222px;text-align:center;font-size:22px;font-weight:300;line-height:1.45;color:#B9B0A8}
+:root[data-lang=zh] .s .tt,:root[data-lang=yue] .s .tt{letter-spacing:.04em}
+:root[data-lang=zh] .s .tg,:root[data-lang=yue] .s .tg{letter-spacing:.16em}
+
+/* vidro: neutro, laranja e verde */
+.gl{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 70%);border:1px solid rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.3)}
+.go{background:linear-gradient(165deg,rgba(249,134,86,.2),rgba(249,134,86,.05) 70%);border:1px solid rgba(249,134,86,.42);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,210,190,.18),0 30px 60px rgba(0,0,0,.3)}
+.gg{background:linear-gradient(165deg,rgba(38,168,101,.24),rgba(38,168,101,.06) 70%);border:1px solid rgba(79,209,142,.45);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(190,240,210,.18),0 30px 60px rgba(0,0,0,.3)}
+
+/* frase de fechamento do slide: centralizada, sem risquinho, ~30px */
+.s .cl{position:absolute;left:260px;right:260px;bottom:120px;text-align:center;font-family:var(--sg);font-weight:300;font-size:30px;line-height:1.35;color:#E9E4DE}
+.s .cl em,.s .cl em .ch{font-style:normal;font-weight:400;color:#F98656}
+.s .cl em.gr,.s .cl em.gr .ch{color:#4FD18E}
+
+/* nota tracejada */
+.s .nt{position:absolute;display:flex;align-items:center;gap:12px;padding:16px 24px;border-radius:18px;border:1px dashed rgba(255,255,255,.2);font-size:18px;font-weight:300;color:#B9B0A8}
+.s .nt svg{width:22px;height:22px;fill:none;stroke:#F98656;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ícone de check */
+.ck{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(79,209,142,.14);border:1px solid rgba(79,209,142,.5)}
+.ck svg{width:16px;height:16px;fill:none;stroke:#7FE0AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* chip de pilar */
+.pchip{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;font-family:var(--sg);font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.pchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+
+.reduce .s .glow{transition:none!important}

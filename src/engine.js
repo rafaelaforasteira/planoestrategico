@@ -25,6 +25,17 @@
 
   // ---------- passos ----------
   function steps(s) { return +(s.getAttribute('data-steps') || 0); }
+  function brk(sec) { var b = sec.getAttribute('data-breaks'); return b ? b.split(',').map(Number) : []; }
+  // número do slide (e da etapa) na posição i, etapa st; respeita data-cont e data-breaks
+  function labAt(i, st) {
+    var n = 0, off = 0;
+    for (var j = 0; j <= i; j++) {
+      if (j > 0 && S[j].hasAttribute('data-cont')) off += steps(S[j - 1]) + 1; else { n++; off = 0; }
+      if (j < i) n += brk(S[j]).length;
+    }
+    var v = off + st, last = 0; brk(S[i]).forEach(function (b) { if (b <= v) { n++; last = b; } });
+    return [n, v - last];
+  }
   function paint() {
     var s = S[cur];
     s.querySelectorAll('[data-step]').forEach(function (el) {
@@ -40,12 +51,13 @@
     // contador: atual (com etapa de animação como decimal) → próximo · total
     // data-cont: o slide continua o número do anterior (ex.: 17.3, 17.4…)
     var P2 = function (n) { return (n < 10 ? '0' : '') + n; }, ns = steps(s);
-    var lab = function (i) { var n = 0, off = 0; for (var j = 0; j <= i; j++) { if (j > 0 && S[j].hasAttribute('data-cont')) off += steps(S[j - 1]) + 1; else { n++; off = 0; } } return [n, off]; };
-    var L = lab(cur), v = L[1] + step, L2 = cur + 1 < N ? lab(cur + 1) : null;
-    var curTxt = P2(L[0]) + (v ? '.' + v : ''), nextTxt = step < ns ? P2(L[0]) + '.' + (v + 1) : (L2 ? P2(L2[0]) + (L2[1] ? '.' + L2[1] : '') : '—');
+    // data-breaks: etapas do slide que começam um número novo (ex.: "2,6" → 03, 03.1, 04, 04.1…)
+    var fmt = function (a) { return P2(a[0]) + (a[1] ? '.' + a[1] : ''); };
+    var curTxt = fmt(labAt(cur, step)), nextTxt = step < ns ? fmt(labAt(cur, step + 1)) : (cur + 1 < N ? fmt(labAt(cur + 1, 0)) : '—');
     var pc = document.getElementById('pgCur'), pn = document.getElementById('pgNext');
     if (pc && pc.textContent !== curTxt) { pc.textContent = curTxt; pc.classList.remove('bump'); void pc.offsetWidth; pc.classList.add('bump'); }
     if (pn) pn.textContent = nextTxt;
+    var pt = document.querySelector('.pg-tot'); if (pt) pt.textContent = labAt(N - 1, steps(S[N - 1]))[0];
     var hk = s.getAttribute('data-hook'); if (hk && window.HOOKS && HOOKS[hk + ':step'] && prevStep !== String(step)) HOOKS[hk + ':step'](s, step, reduce);
     arm();
     bar.style.setProperty('--p', ((cur + (steps(s) ? step / (steps(s) + 1) : 0) + 1) / (window.DECK_TOTAL || N) * 100) + '%');
@@ -135,7 +147,7 @@
   // botão no HUD, tecla G ou clique no contador; clicar numa miniatura entra no slide já montado (todas as etapas)
   var OV = (function () {
     var el = null, grid = null, api = { open: false };
-    function labOf(i) { var n = 0, off = 0; for (var j = 0; j <= i; j++) { if (j > 0 && S[j].hasAttribute('data-cont')) off += steps(S[j - 1]) + 1; else { n++; off = 0; } } return (n < 10 ? '0' : '') + n + (off ? '.' + off : ''); }
+    function labOf(i) { var a = labAt(i, 0); return (a[0] < 10 ? '0' : '') + a[0] + (a[1] ? '.' + a[1] : ''); }
     function thumb(i) {
       var src = S[i], c = src.cloneNode(true), ns = steps(src);
       c.classList.remove('leaving', 'rst'); c.classList.add('on');

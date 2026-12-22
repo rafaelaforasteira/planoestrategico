@@ -12,12 +12,15 @@ const FLAGS = JSON.parse(fs.readFileSync(path.join(D, 'brand', 'flags.json'), 'u
 // cada bandeira usada na página ganha ids próprios (gradiente/recorte); ids repetidos fazem as bandeiras sumirem
 let FLAGN = 0;
 const FLAG = k => { const n = ++FLAGN; return FLAGS[k].replace(/id="(\w+)"/g, (_, i) => 'id="' + i + n + '"').replace(/url\(#(\w+)\)/g, (_, i) => 'url(#' + i + n + ')'); };
+// slide 30.1: a aba Pedidos do tracking-comercial, empacotada em src/tracker/tracker.html (ver src/tracker/LEIAME.md)
+const TRK = path.join(D, 'tracker', 'tracker.html');
+const TRACKER_B64 = fs.existsSync(TRK) ? Buffer.from(fs.readFileSync(TRK, 'utf8').replace('</body>', "<script>addEventListener('keydown',function(e){var t=e.target,n=t&&t.tagName;if(n==='INPUT'||n==='TEXTAREA'||(t&&t.isContentEditable))return;if(['ArrowLeft','ArrowRight','PageUp','PageDown'].indexOf(e.key)<0)return;try{parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key,code:e.code,bubbles:true}));e.preventDefault()}catch(_){}})</script></body>")).toString('base64') : '';
 const files = fs.readdirSync(path.join(D, 'slides')).filter(x => /^s\d+[a-z]?\.html$/.test(x)).sort();
 const TOTAL = files.length;
 const slides = files.map((file, i) => {
   let h = fs.readFileSync(path.join(D, 'slides', file), 'utf8');
   const ch = (h.match(/data-ch="(\w+)"/) || [])[1];
-  return h.replace('{{FRAME}}', '').replace('{{FOOT}}', '').replace(/\{\{MARK:(\w*)\}\}/g, (_, c) => MARK(c)).replace(/\{\{WORD:(\w*)\}\}/g, (_, c) => WORD(c)).replace(/\{\{FLAG:(\w+)\}\}/g, (_, k) => FLAG(k).replace('class="flag"', 'class="flag-i"'));
+  return h.replace('{{FRAME}}', '').replace('{{FOOT}}', '').replace(/\{\{MARK:(\w*)\}\}/g, (_, c) => MARK(c)).replace(/\{\{WORD:(\w*)\}\}/g, (_, c) => WORD(c)).replace('{{TRACKER_B64}}', () => TRACKER_B64).replace(/\{\{FLAG:(\w+)\}\}/g, (_, k) => FLAG(k).replace('class="flag"', 'class="flag-i"'));
 }).join('\n');
 const BG = `<div id="bg"><canvas class="fx" data-fx="corridor"></canvas>
 <div class="glass"></div></div>`;

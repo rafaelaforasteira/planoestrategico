@@ -21,16 +21,19 @@
     </div>
     <div class="g g1">
     <h2 class="tt2 it" style="--d:0s" data-t="s22.t1">Prévia do <em>tracker</em></h2>
-    <p class="sb2 it" style="--d:.12s" data-t="s22.s1">A tela de pedidos que estamos desenvolvendo: cada venda com a sua origem.</p>
+    <p class="sb2 it" style="--d:.12s" data-t="s22.s1">A tela de pedidos que estamos desenvolvendo, funcionando aqui dentro.</p>
     <div class="qtk it" style="--d:.25s">
-      <div class="qtk-bar"><i></i><i></i><i></i><span>tracker · pedidos</span></div>
-      <div class="qtk-side"><b>Tracker</b><span class="on" data-t="s22.m1">Pedidos</span><span data-t="s22.m2">Leads</span><span data-t="s22.m3">Funis</span><span data-t="s22.m4">Campanhas</span><span data-t="s22.m5">Mercado</span></div>
-      <div class="qtk-main"><div class="qtk-h"><b data-t="s22.th">Pedidos</b><span class="pv" data-t="s22.pv">Prévia · em desenvolvimento</span><span class="ex" data-t="s22.ex">Dados de exemplo</span></div>
-        <div class="qkps"><div class="qkp" style="--i:0"><span data-t="s22.ka">Pedidos hoje</span><b>128</b><em>+12%</em></div><div class="qkp" style="--i:1"><span data-t="s22.kb">Ticket médio</span><b>R$ 412</b><em>+4%</em></div><div class="qkp" style="--i:2"><span data-t="s22.kc">Recompra</span><b>38%</b><em>+3 p.p.</em></div><div class="qkp" style="--i:3"><span data-t="s22.kd">Via automações</span><b>21%</b><em>+6 p.p.</em></div></div>
-        <div class="qtk-g"><div class="qch"><span data-t="s22.chh">Pedidos por dia</span><div class="qbars"><i style="--h:42%;--i:0"></i><i style="--h:55%;--i:1"></i><i style="--h:48%;--i:2"></i><i style="--h:63%;--i:3"></i><i style="--h:58%;--i:4"></i><i style="--h:72%;--i:5"></i><i style="--h:66%;--i:6"></i><i style="--h:80%;--i:7"></i><i style="--h:74%;--i:8"></i><i style="--h:88%;--i:9"></i><i style="--h:70%;--i:10"></i><i style="--h:92%;--i:11"></i><i style="--h:85%;--i:12"></i><i style="--h:96%;--i:13"></i></div></div>
-        <div class="qtb"><div class="qtr th"><span>#</span><span data-t="s22.c1">Cliente</span><span data-t="s22.c2">Origem (UTM)</span><span data-t="s22.c3">Valor</span><span data-t="s22.c4">Status</span></div><div class="qtr" style="--i:0"><span>#10482</span><span>Loja Bella</span><span class="qutm">vip_lancamento</span><span>R$ 1.240</span><span class="qstt ok" data-t="s22.sok">Pago</span></div><div class="qtr" style="--i:1"><span>#10481</span><span>Ana R.</span><span class="qutm">grupo_queima</span><span>R$ 386</span><span class="qstt ok" data-t="s22.sok">Pago</span></div><div class="qtr" style="--i:2"><span>#10480</span><span>Brilho Fino</span><span class="qutm">google_pesquisa</span><span>R$ 912</span><span class="qstt wa" data-t="s22.swa">Aguardando</span></div><div class="qtr" style="--i:3"><span>#10479</span><span>Carla M.</span><span class="qutm">reposicao_30d</span><span>R$ 534</span><span class="qstt ok" data-t="s22.sok">Pago</span></div><div class="qtr" style="--i:4"><span>#10478</span><span>Joias da Lu</span><span class="qutm">direto_site</span><span>R$ 278</span><span class="qstt ok" data-t="s22.sok">Pago</span></div></div></div></div>
+      <div class="qtk-bar"><i></i><i></i><i></i><span>tracking comercial · vendas › pedidos</span><em class="pv" data-t="s22.pv">Prévia · em desenvolvimento</em><em class="ex" data-t="s22.ex2">Interativo · dados de exemplo</em></div>
+      <iframe class="qtk-f" title="Tracking comercial · Pedidos" loading="lazy"></iframe>
+      <span class="qtk-h" data-t="s22.hint">Clique e role para explorar a tela</span>
     </div>
-    <p class="p6-end it" style="--d:1.2s;top:960px" data-t="s22.e1">Cada pedido conectado à sua origem: <em>funil, campanha e consultora</em>.</p>
+    <script type="text/plain" id="tk-b64">{{TRACKER_B64}}</script>
+    <script>(function(){var sec=document.currentScript.closest('section'),f=sec.querySelector('.qtk-f'),ok=0;sec.querySelector('.qtk').addEventListener('click',function(e){e.stopPropagation()});
+      function go(){if(ok||sec.getAttribute('data-stepn')!=='1'||!sec.classList.contains('on'))return;ok=1;
+        var b=atob(document.getElementById('tk-b64').textContent),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+        f.srcdoc=new TextDecoder().decode(u);}
+      new MutationObserver(go).observe(sec,{attributes:true,attributeFilter:['data-stepn','class']});go();})();</script>
+    <p class="p6-end it" style="--d:1.2s;top:985px" data-t="s22.e1">A aba Pedidos do nosso tracking comercial: <em>todos os pedidos, de onde vêm e onde travam</em>.</p>
     </div>
     <div class="g g2">
     <h2 class="tt2 it" style="--d:0s" data-t="s22.t2">Do dado à <em>previsão</em></h2>
@@ -194,39 +197,19 @@
     .s22 .qoc i{flex:none;width:12px;height:12px;border-radius:50%;background:#22A862;box-shadow:0 0 0 5px rgba(34,168,98,.15)}
     .s22 .qoc span{font-family:var(--sg);font-size:22px;font-weight:500;color:#1D1915}
     .s22.on[data-stepn="0"] .g0 .ln{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease calc(.35s + var(--d))}
-    .s22 .qtk{position:absolute;left:200px;right:200px;top:300px;height:620px;border-radius:22px;overflow:hidden;background:#F7F5F2;border:1px solid rgba(29,25,21,.12);box-shadow:0 30px 70px rgba(40,30,20,.16)}
-    .s22 .qtk-bar{height:42px;display:flex;align-items:center;gap:8px;padding:0 18px;background:#EDE9E4;border-bottom:1px solid rgba(29,25,21,.08)}
+    .s22 .qtk{position:absolute;left:170px;right:170px;top:262px;height:700px;border-radius:22px;overflow:hidden;background:#f6f8fb;border:1px solid rgba(29,25,21,.12);box-shadow:0 30px 70px rgba(40,30,20,.16)}
+    .s22 .qtk-bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#EDE9E4;border-bottom:1px solid rgba(29,25,21,.08)}
     .s22 .qtk-bar i{width:12px;height:12px;border-radius:50%;background:#D8D1CA}
-    .s22 .qtk-bar span{margin-left:16px;padding:4px 14px;border-radius:8px;background:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8A827A}
-    .s22 .qtk-side{position:absolute;left:0;top:42px;bottom:0;width:210px;padding:22px 16px;background:#1D1915;display:flex;flex-direction:column;gap:6px}
-    .s22 .qtk-side b{padding:0 10px 14px;font-family:var(--sg);font-size:20px;font-weight:500;color:#FFB088}
-    .s22 .qtk-side span{padding:10px 12px;border-radius:10px;font-size:16px;color:rgba(255,255,255,.6)}
-    .s22 .qtk-side span.on{background:rgba(249,134,86,.18);color:#fff}
-    .s22 .qtk-main{position:absolute;left:210px;right:0;top:42px;bottom:0;padding:22px 28px}
-    .s22 .qtk-h{display:flex;align-items:center;gap:14px}
-    .s22 .qtk-h b{font-family:var(--sg);font-size:28px;font-weight:500;color:#1D1915;margin-right:auto}
-    .s22 .pv,.s22 .ex{height:30px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font-family:var(--sg);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .s22 .qtk-bar span{margin:0 auto 0 16px;padding:5px 16px;border-radius:8px;background:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8A827A}
+    .s22 .qtk-bar em{font-style:normal}
+    .s22 .qtk-f{position:absolute;left:0;top:44px;width:1580px;height:656px;border:0;background:#f6f8fb}
+    .s22 .qtk-h{position:absolute;right:18px;bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:13px;pointer-events:none;transition:opacity .3s}
+    .s22 .qtk:hover .qtk-h{opacity:0}
+    .s22 .g,.s22 .g .it{pointer-events:none}
+    .s22.on[data-stepn="1"] .g1 .qtk{pointer-events:auto}
+    .s22 .pv,.s22 .ex{height:28px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;font-family:var(--sg);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
     .s22 .pv{background:#FFF1E8;color:#C4552A;border:1px solid rgba(249,134,86,.4)}
-    .s22 .ex{background:#F1EEEA;color:#8A827A;border:1px dashed rgba(29,25,21,.2)}
-    .s22 .qkps{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .s22 .qkp{height:96px;border-radius:16px;padding:14px 18px;background:#fff;border:1px solid rgba(29,25,21,.07);opacity:0;transform:translateY(8px)}
-    .s22.on[data-stepn="1"] .qkp{opacity:1;transform:none;transition:opacity .5s ease calc(.6s + var(--i)*.1s),transform .5s ease calc(.6s + var(--i)*.1s)}
-    .s22 .qkp span{display:block;font-size:14px;color:#8A827A}
-    .s22 .qkp b{display:inline-block;margin-top:6px;font-family:var(--sg);font-size:30px;font-weight:500;color:#1D1915}
-    .s22 .qkp em{margin-left:10px;font-style:normal;font-size:14px;font-weight:600;color:#168A4E}
-    .s22 .qtk-g{margin-top:16px;display:grid;grid-template-columns:1fr 1.55fr;gap:14px}
-    .s22 .qch,.s22 .qtb{height:322px;border-radius:16px;background:#fff;border:1px solid rgba(29,25,21,.07);padding:16px 18px}
-    .s22 .qch>span{font-size:14px;color:#8A827A}
-    .s22 .qbars{height:260px;margin-top:14px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid rgba(29,25,21,.1)}
-    .s22 .qbars i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:linear-gradient(180deg,#FFB088,#E0683A);transform:scaleY(0);transform-origin:bottom}
-    .s22.on[data-stepn="1"] .qbars i{transform:none;transition:transform .6s cubic-bezier(.3,1.2,.5,1) calc(.9s + var(--i)*.04s)}
-    .s22 .qtr{display:grid;grid-template-columns:.8fr 1.1fr 1.4fr .9fr .9fr;align-items:center;gap:10px;height:48px;padding:0 6px;border-bottom:1px solid rgba(29,25,21,.06);font-size:15px;color:#3A342E;opacity:0}
-    .s22 .qtr.th{height:38px;font-size:13px;font-weight:600;letter-spacing:.04em;color:#8A827A;opacity:1}
-    .s22.on[data-stepn="1"] .qtr{opacity:1;transition:opacity .4s ease calc(1.1s + var(--i,0)*.12s)}
-    .s22 .qutm{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#168A4E}
-    .s22 .qstt{justify-self:start;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
-    .s22 .qstt.ok{background:#DFF5E8;color:#168A4E}
-    .s22 .qstt.wa{background:#FFF6D6;color:#946800}
+    .s22 .ex{background:#EAF1FF;color:#1E3A8A;border:1px solid rgba(37,99,235,.3)}
     .s22 .qst2{position:absolute;width:340px;height:200px;border-radius:24px;padding:24px 28px;background:#fff;border:1px solid rgba(29,25,21,.1);box-shadow:0 16px 36px rgba(60,40,20,.08)}
     .s22 .qst2:last-of-type{}
     .s22 .qst2 em{font-style:normal;font-family:var(--sg);font-size:44px;font-weight:200;line-height:1;color:#E0683A}

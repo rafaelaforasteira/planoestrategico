@@ -73,12 +73,12 @@
     @keyframes m5glow{50%{box-shadow:0 0 0 11px rgba(34,168,98,.1),0 22px 46px rgba(20,110,60,.22)}}
     :root[data-lang=zh] .s07 .m5-pin,:root[data-lang=yue] .s07 .m5-pin{letter-spacing:.06em}
     /* 15 · 01 e 02 ficam verdes por completo; o 13 é o próximo */
-    .s07 .m5-c.done b,.s07 .m5-c.done p,.s07 .m5-c.done em{transition:color .6s ease 1.9s}
-    .s07.on .m5-c.done{background:linear-gradient(160deg,#34C77B,#168A4E);border-color:#168A4E;animation:none;
-      box-shadow:0 0 0 6px rgba(34,168,98,.16),0 20px 44px rgba(20,110,60,.3);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease),background .7s ease 1.8s,border-color .7s ease 1.8s,box-shadow .7s ease 1.8s}
+    .s07 .m5-c.done b,.s07 .m5-c.done p,.s07 .m5-c.done em{transition:color .7s ease var(--dd,1.8s)}
+    .s07.on .m5-c.done{border-color:#168A4E;animation:none;
+      box-shadow:0 0 0 6px rgba(34,168,98,.16),0 20px 44px rgba(20,110,60,.3);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease),border-color .7s ease var(--dd,1.8s),box-shadow .7s ease var(--dd,1.8s)}
     .s07.on .m5-c.done b,.s07.on .m5-c.done em{color:#fff}
     .s07.on .m5-c.done p{color:rgba(255,255,255,.85)}
-    .s07.on .m5-c.done .m5-ck{background:#fff;box-shadow:0 6px 14px rgba(20,110,60,.35);transition:opacity .3s ease calc(.45s + var(--j) * .08s),transform .6s cubic-bezier(.3,1.7,.5,1) calc(.45s + var(--j) * .08s),background .5s ease 1.9s}
+    .s07.on .m5-c.done .m5-ck{background:#fff;box-shadow:0 6px 14px rgba(20,110,60,.35);transition:opacity .3s ease calc(.45s + var(--j) * .08s),transform .6s cubic-bezier(.3,1.7,.5,1) calc(.45s + var(--j) * .08s),background .5s ease var(--dd,1.8s)}
     .s07.on .m5-c.done .m5-ck svg{stroke:#168A4E}
     .s07 .m5-pin{background:#0F6B3B!important}
     .s07 .m5-nx{position:absolute;right:30px;top:-13px;height:26px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:7px;white-space:nowrap;font-family:var(--sg);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;
@@ -90,5 +90,9 @@
     @keyframes m7nx{50%{box-shadow:0 0 0 12px rgba(249,134,86,.1),0 22px 46px rgba(224,104,58,.22)}}
     :root[data-lang=zh] .s07 .m5-nx,:root[data-lang=yue] .s07 .m5-nx{letter-spacing:.04em}
     .s07 .m5-s1 em{color:#E0683A}
+    .s07 .m5-c.done::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;background:linear-gradient(160deg,#34C77B,#168A4E);opacity:0;z-index:0;pointer-events:none}
+    .s07.on .m5-c.done::before{opacity:1;transition:opacity .7s ease var(--dd,1.8s)}
+    .s07 .m5-c.done>em,.s07 .m5-c.done>div{position:relative;z-index:1}
+    .s07 .m5-c.done .m5-ck,.s07 .m5-c.done .m5-pin{z-index:2}
   </style>
 </section>
